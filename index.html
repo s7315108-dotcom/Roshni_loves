@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Roshni ❤️</title>
+  <style>
+    body { margin:0; padding:0; font-family:'Arial', sans-serif; text-align:center;
+      background:linear-gradient(120deg, #ff9a9e, #fad0c4); color:#fff; overflow:hidden; }
+    h1 { font-size:3em; margin-top:15vh; text-shadow:2px 2px 8px rgba(0,0,0,0.2);
+      animation:fadeIn 3s ease-in-out; }
+    p { font-size:1.3em; max-width:600px; margin:20px auto; line-height:1.6;
+      animation:slideUp 2.5s ease-in-out; }
+    .note, .hidden-note { margin-top:40px; padding:20px; max-width:700px;
+      background:rgba(255,255,255,0.2); border-radius:15px; backdrop-filter:blur(10px);
+      box-shadow:0 4px 20px rgba(0,0,0,0.2); font-size:1.2em; animation:fadeIn 4s ease-in-out; }
+    .hidden-note { display:none; margin-top:20px; }
+    .reveal-btn { margin-top:30px; padding:12px 25px; background:#ff4b5c; border:none;
+      border-radius:25px; color:white; font-size:1em; cursor:pointer; box-shadow:0 4px 15px rgba(0,0,0,0.2);
+      transition:transform 0.2s; }
+    .reveal-btn:hover { transform:scale(1.1); background:#ff1e38; }
+    @keyframes fadeIn { from { opacity:0; transform:scale(0.8); } to { opacity:1; transform:scale(1); } }
+    @keyframes slideUp { from { opacity:0; transform:translateY(50px);} to { opacity:1; transform:translateY(0);} }
+    .heart { position:absolute; width:20px; height:20px; background:red; transform:rotate(45deg);
+      animation:floatUp 6s infinite ease-in; }
+    .heart::before, .heart::after { content:''; position:absolute; width:20px; height:20px;
+      background:red; border-radius:50%; }
+    .heart::before { top:-10px; left:0; } .heart::after { left:-10px; top:0; }
+    @keyframes floatUp { 0% { transform:translateY(100vh) rotate(45deg); opacity:1; }
+      100% { transform:translateY(-10vh) rotate(45deg); opacity:0; } }
+    .shine { position:absolute; width:10px; height:10px; background:yellow; border-radius:50%;
+      animation:sparkle 4s infinite; }
+    @keyframes sparkle { 0% { transform:scale(0) translateY(0); opacity:0; }
+      50% { transform:scale(1.5) translateY(-50px); opacity:1; }
+      100% { transform:scale(0) translateY(-100px); opacity:0; } }
+  </style>
+</head>
+<body>
+  <h1>Roshni, I Love You ❤️</h1>
+  <p>You are the light of my life, my happiness, and my everything. <br />
+    Every smile of yours makes my world brighter. <br />
+    I’m so lucky to have you, Roshni. 💕</p>
+  <div class="note">
+    🌹 My Dearest Roshni 🌹<br /><br />
+    You are the most beautiful part of my life. Every moment with you feels like a dream, and every day I thank the universe for bringing you into my world. 💖<br /><br />
+    I promise to stand by you, to make you smile, and to love you endlessly. You are my sunshine, my heartbeat, and my forever. ❤️
+  </div>
+  <button class="reveal-btn" onclick="revealNote()">Click here for a surprise 💌</button>
+  <div class="hidden-note" id="hiddenNote">
+    💕 Roshni, my love grows for you more and more every single day. <br />
+    No words will ever be enough to explain how much you mean to me. <br />
+    You are my forever and always. 💕
+  </div>
+  <audio id="bgMusic" autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg" />
+  </audio>
+  <script>
+    function createHeart() { const heart=document.createElement('div');
+      heart.className='heart'; heart.style.left=Math.random()*window.innerWidth+'px';
+      heart.style.animationDuration=3+Math.random()*5+'s';
+      document.body.appendChild(heart); setTimeout(() => heart.remove(),8000); }
+    function createShine() { const shine=document.createElement('div');
+      shine.className='shine'; shine.style.left=Math.random()*window.innerWidth+'px';
+      shine.style.top=window.innerHeight+'px';
+      document.body.appendChild(shine); setTimeout(() => shine.remove(),4000); }
+    function revealNote() { const note=document.getElementById('hiddenNote');
+      note.style.display='block'; note.scrollIntoView({ behavior:'smooth'}); }
+    setInterval(createHeart,300); setInterval(createShine,800);
+  </script>
+</body>
+</html>
